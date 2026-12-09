@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-buttercream: #FFF8EE;
+  --color-strawberry: #F6B5C5;
+  --color-blush: #FBE0E5;
+  --color-cherry: #C83D52;
+  --color-vanilla: #F6DE9C;
+  --color-pistachio: #C8D8B0;
+  --color-cocoa: #60453D;
+  --color-espresso: #3D2822;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FFF8EE;
+    color: #3D2822;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #FFF8EE;
+    color: #3D2822;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Custom hairline editorial reveal & ambient keyframes */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(2.5deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0) rotate(-3deg);
+  }
+}
+
+@keyframes spinVerySlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ribbonGlide {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scaleX(1);
+  }
+  50% {
+    transform: translate3d(8px, -6px, 0) scaleX(1.03);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 7.2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinVerySlow 28s linear infinite;
+}
+
+.animate-ribbon-glide {
+  animation: ribbonGlide 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-spin-slow,
+  .animate-ribbon-glide {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}

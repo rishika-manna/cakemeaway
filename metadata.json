@@ -1,0 +1,6 @@
+{
+  "name": "Cake Me Away",
+  "description": "Cake Me Away is a customised cloud bakery crafting 100% vegetarian, egg-free bespoke celebration cakes and bento cakes on pre-order.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
